@@ -7,8 +7,7 @@ body{font-family:Bricolage,system-ui,sans-serif;font-size:clamp(16px,1.2vw,18px)
 html{background:#f3e4d3}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#fffaf2 0%,#f8ecdd 45%,#ecd6c0 100%)}
 .sayfa{width:min(88%,1240px);margin:clamp(12px,3vw,40px) auto;container-type:inline-size}
-.sayfa section,.sayfa header,.sayfa footer{box-shadow:0 14px 40px #5c102918}
-.sayfa section,.sayfa footer{margin-top:clamp(12px,2vw,26px)}
+.sayfa{border-radius:clamp(10px,1.4vw,20px);overflow:hidden;overflow:clip;box-shadow:0 2px 6px #5c10290f,0 18px 36px #5c10291a,0 60px 110px -10px #5c10293d}
 img,video{display:block;max-width:100%;height:auto}
 ul,ol{list-style:none;padding:0}
 h1,h2{font-weight:800;font-stretch:75%;line-height:.95;letter-spacing:-.004em;text-wrap:balance}
@@ -90,6 +89,7 @@ html[lang=en] .kapak h1{font-size:29.2cqw}
 
 .son{position:relative;background:linear-gradient(118deg,var(--bordo) 0 58%,var(--gece) 58.05%);color:var(--krem);display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
 .son .ic{margin:0;padding-left:var(--kenar);padding-right:0}
+.son .ic{position:relative;z-index:1}
 .son h2{color:var(--nude);font-size:clamp(64px,11cqw,180px);white-space:nowrap;position:relative;z-index:1}.son .isim{margin-top:9cqw}.son a{display:inline-block;padding:4px 0}
 
 @media(max-width:1100px){.araclar{grid-template-columns:repeat(3,1fr)}}
@@ -107,4 +107,11 @@ html[lang=en] .kapak h1{font-size:29.2cqw}
 .secimler{grid-template-columns:1fr}
 .son{grid-template-columns:1fr}.son .ic{padding:var(--bosluk) var(--kenar) 0}.son h2{font-size:20cqw}.son .isim{margin-top:32px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Süzülme: nesneler havada hafifçe salınır, içerik sayfaya gelince yumuşakça yerine oturur */
+@keyframes suzul{from{transform:translateY(7px)}to{transform:translateY(-9px)}}
+.oda,.parcalar img,.tisort img,.kisiler img,.son>img{animation:suzul 4.2s ease-in-out infinite alternate}
+.parcalar li:nth-child(2n) img,.kisiler li:nth-child(2n) img,.tisort img+img{animation-delay:-2.1s}
+.parcalar li:nth-child(3n) img,.kisiler li:nth-child(3n) img{animation-delay:-3.3s;animation-duration:5s}
+.gelecek{opacity:0;translate:0 56px}
+.geldi{transition:opacity 1s ease-out,translate 1.3s cubic-bezier(.16,.8,.24,1)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

@@ -20,3 +20,18 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // Bir video başlayınca diğeri durur
 const videolar = document.querySelectorAll('.video');
 videolar.forEach(v => v.addEventListener('play', () => videolar.forEach(d => d !== v && d.pause())));
+
+// Ekranın altında kalan parçalar görününce süzülerek yerine gelir
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const gozcu = new IntersectionObserver(kayitlar => kayitlar.forEach(k => {
+    if (!k.isIntersecting) return;
+    k.target.classList.add('geldi');
+    k.target.classList.remove('gelecek');
+    gozcu.unobserve(k.target);
+  }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.ic > *, .hakkimda .metin').forEach(e => {
+    if (e.getBoundingClientRect().top < innerHeight) return;
+    e.classList.add('gelecek');
+    gozcu.observe(e);
+  });
+}
