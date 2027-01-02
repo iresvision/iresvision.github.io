@@ -7,7 +7,7 @@
 :root{--ink:#12152e;--blue:#223fd8;--mist:#e3e7ff;--coral:#ff6a4d;--gri:#55597a}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--mist);color:var(--ink);font:500 19px/1.5 Figtree,"Segoe UI",sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:860px;margin:0 auto;padding:22px 20px 0;font-size:17px}header b{font:800 22px "Schibsted Grotesk",sans-serif;letter-spacing:-.02em}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:860px;margin:0 auto;padding:22px 20px 0;font-size:17px}header span{text-align:right}header small{display:block;font-size:14px;color:var(--gri);line-height:1.2}header b{font:800 22px "Schibsted Grotesk",sans-serif;letter-spacing:-.02em}
 main{max-width:860px;margin:0 auto;padding:clamp(28px,6vh,64px) 20px 60px}
 h1{font:800 clamp(32px,5.4vw,48px)/1.1 "Schibsted Grotesk","Segoe UI",sans-serif;letter-spacing:-.03em;margin:0 0 28px;text-wrap:balance}h1:focus{outline:0}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}a{color:var(--blue);font-weight:600}:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
@@ -29,7 +29,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#fff;bor
 @media(max-width:620px){body{font-size:18px}.dersler{grid-template-columns:1fr 1fr}.dersler button{padding:18px 14px;font-size:18px}.ku{padding:20px}.kar{gap:8px}.kar button{font-size:18px;padding:18px 6px}ol li{grid-template-columns:1fr;padding:18px 20px}.toplam{gap:8px}.toplam div{padding:14px 12px;font-size:16px}.toplam strong{font-size:34px}}
 @media print{body{background:#fff;font-size:12pt}header a,.ekr{display:none!important}main{padding:10px 0}ol li{break-inside:avoid;padding:10px 0}.toplam div{padding:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><header><b>Kaynakta Bul</b><a href="https://iresvision.github.io/bte427/">Seminer sitesi</a></header><main id="a" aria-live="polite"></main><script>
+</style></head><body><header><b>Kaynakta Bul</b><span><a href="https://claude.ai/artifact/76vrhFiYvcn1PZuQMqf5vW">Yapay zekalı sürüm</a><small>Claude hesabı gerekir</small></span></header><main id="a" aria-live="polite"></main><script>
 const W='https://tr.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&';
 /* KÜTÜPHANE: yeni kaynak eklemek için aynı biçimde bir satır yazın.
    [ad, ne için, adres, arama]  arama: hazır adres (sonuna sözcük eklenir) ya da yalnızca alan adı */
