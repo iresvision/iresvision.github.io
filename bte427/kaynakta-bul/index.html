@@ -155,7 +155,8 @@ async function sec(r,c){const L=r.out.filter(uygun),S=[...new Set(L.map(b=>b.id)
   p.C.forEach((m,j)=>{if(m.length>420||m.length<20||/[|{}]|ISBN|https?:/.test(m))return;const g=p.G[j],v=dis.some(x=>x.a>=1)?dis.reduce((a,x)=>a+(g.some(y=>yakin(x.g,y)||x.g=='doğ'&&j<2&&/\(.*\d{4}/.test(m))?x.a:0),0)/top:p.B.filter(y=>g.some(z=>yakin(y,z))).length/(p.B.length||1);
    const n=r.N.length?sayilar(m).filter(y=>r.N.some(z=>ayniTur(z,y))):[];if(r.N.length&&!n.length)return;if(yn.length&&!(m.match(/\d+/g)||[]).some(z=>yn.includes(z)))return;
    const q=v+(n.length?.2:0)+(n.some(y=>r.N.some(z=>z.v==y.v))?.15:0)+(p.B.some(y=>g.some(z=>esit(y,z)))?.3:0)+(j<3?.15-.03*j:0)-m.length/1500;if(v>=(j<2&&n.length?.5:.65)&&(!en||q>en.q))en={q,j,m,n}});
-  if(!en&&ad.length&&b.ana&&p.B.every(y=>W.some(w=>yakin(govde(w),y)))&&!r.N.length&&!r.ozne?.kv&&p.C[0]?.length<420&&p.C[0].length>40)en={j:0,m:p.C[0],n:[]};
+  const bas=(c.match(/^(?:\p{Lu}[\p{L}]+(?:['’]\p{L}+)?\s+)+/u)||[''])[0].trim().split(/\s+/).filter(Boolean).slice(0,2),tam=bas.every(w=>p.B.some(y=>yakin(govde(w),y)));if(!tam&&/\(/.test(b.t)&&!en){ilk=ilk===s?null:ilk;continue}
+  if(!en&&ad.length&&b.ana&&tam&&p.B.every(y=>W.some(w=>yakin(govde(w),y)))&&!r.N.length&&!r.ozne?.kv&&p.C[0]?.length<420&&p.C[0].length>40)en={j:0,m:p.C[0],n:[]};
   if(en)return{...s,m:top_(en.m),dev:top_([p.C[en.j-1],p.C[en.j+1]].filter(x=>x&&x.length<420).join(' … ')),n:en.n.map(z=>z.y)}}
  return ilk||{}}
 const kalin=(s,L)=>{let h=e(s);[...new Set(L)].filter(x=>/\d/.test(x)).sort((a,b)=>b.length-a.length).forEach(x=>{h=h.split(/(<b>.*?<\/b>)/).map(p=>p.startsWith('<b>')?p:p.replace(new RegExp('(?<![\\d.,])'+e(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+')+'(?!\\d|[.,]\\d)','g'),'<b>$&</b>')).join('')});return h};
