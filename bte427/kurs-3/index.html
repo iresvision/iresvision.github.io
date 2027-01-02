@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>3. kurs: Kendi içeriğini hazırlama</title>
+<title>3. oturum: Kendi içeriğini hazırlama</title>
 <meta name="claude:search" content="Öğretmenler için yapay zeka kursu, etkileşimli tam ekran sunum. Yapay zekayla oyun, etkileşimli animasyon, seçimli hikâye, çalışma kâğıdı, sunum ve geri bildirim hazırlama atölyesi. Konuşmacı notları ve sayaçlar var. Kobalt mavisi, beyaz ve mercan renkli.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -352,7 +352,7 @@ const HK={0:['Deniz, sınıf grubunda bir mesaj gördü: “Yarın okullar tatil
 const SL=[['Su nereye gidiyor?','Yağmurdan sonra su birikintisi kayboldu. Nereye gitti?'],['Buharlaşma','Su ısınınca buhar olup havaya karışır.'],['Yoğuşma','Buhar soğuyunca küçük damlalara dönüşür.'],['Yağış','Damlalar büyüyünce yağmur ya da kar olarak iner.'],['Sıra sende','Döngüyü kendi çiziminle anlat.']];
 const LV=[['▲','İki ıslak havlu var. Biri güneşte, biri gölgede. Hangisi önce kurur?<br>“______ önce kurur, çünkü orada sıcaklık ______.”','İpucu ve yarım cümle var'],['●','İki ıslak havlu var. Biri rüzgârlı balkonda, biri kapalı odada. Hangisi önce kurur? Nedenini yaz.','İpucu yok, açıklama kendi cümlesiyle'],['■','Islak bir havluyu en kısa sürede kurut. Neleri değiştirirsin? En etkilisini nasıl sınarsın?','Çok adımlı, deney tasarlıyor']];
 const SES=[{ad:'Kendi içeriğini hazırlama',V:[
-kapak(3,'Kendi içeriğini hazırlama','Oyun, animasyon, hikâye ve daha fazlası. Önce örneği görün, sonra siz yapın.',90,'<canvas></canvas>',['Masalarda telefon ya da bilgisayar olsun. İkili çalışılabilir.','Herkes kendi dersinden bir konu seçsin. 1. kursun sonunda yazdıkları “Öğrencilerim en çok şunu karıştırıyor” kâğıdından başlayabilirler.','Altı başlığın hepsini denemek zorunda değiller. En az ikisini denesinler, son bölümde birini tamamlasınlar.'],()=>{tanecik($('canvas'),()=>130,'#ffb4a4')}),
+kapak(3,'Kendi içeriğini hazırlama','Oyun, animasyon, hikâye ve daha fazlası. Önce örneği görün, sonra siz yapın.',90,'<canvas></canvas>',['Masalarda telefon ya da bilgisayar olsun. İkili çalışılabilir.','Herkes kendi dersinden bir konu seçsin. 1. oturumun sonunda yazdıkları “Öğrencilerim en çok şunu karıştırıyor” kâğıdından başlayabilirler.','Altı başlığın hepsini denemek zorunda değiller. En az ikisini denesinler, son bölümde birini tamamlasınlar.'],()=>{tanecik($('canvas'),()=>130,'#ffb4a4')}),
 {...build('istek','İyi bir istek dört parçadan oluşur',6,'Araca yazdığımız istek',[[0,'6. sınıf fen bilimleri dersi için'],[1,'öğrencinin ısınan suyun tanecik hareketini açıklamasını sağlayacak'],[2,'5 dakikalık bir etkinlik hazırla. Kısa cümleler kullan.'],[3,'Yanıtları ve sık yapılan bir hatayı da yaz. Emin olmadığın bilgiyi işaretle.']],[['Kimin için?','Sınıf ve ders'],['Ne için?','Öğrenci ne yapabilecek?'],['Nasıl?','Tür, süre, dil'],['Neyi kontrol edeceğim?','Yanıt anahtarı ve şüpheli yerler']],['Bu dört parça bütün başlıklarda aynı kalacak. Değişen yalnızca “Nasıl?” kısmı.']),ph:0},
 {...cards('arac','i','Aracı seçmeden önce',5,3,[['Amacıma uyuyor mu?','Metin mi, oyun mu, görsel mi gerekiyor?'],['İzin var mı?','Okulda ve bu yaş grubunda kullanılabiliyor mu?'],['Ne topluyor?','Ad ya da e-posta istemeyen yol varsa onu seçerim.'],['Cihaz ve internet?','Yoksa çıktıyı yansıtır ya da basarım.'],['Ücretsiz sürüm yeter mi?','Günlük kullanım sınırı olabilir.'],['İşe yaradı mı?','Denedikten sonra yeniden karar veririm.']],'',['Her kart için salondan bir örnek isteyin.','Araçların özellikleri ve ücretleri sık değişir, kullanmadan önce kendi sayfasından bakılmalı.']),ph:0},
 orn('o1',1,'Yapay zekayla oyun nasıl hazırlanır?',3,'Örnek: Hangisi büyük? Yanlış yapana nedenini söyleyen kısa bir oyun.',`<div class="oy"><div class="ust"><span class="tur"></span><span class="pn"></span></div><div class="kar"><button data-k="d" data-v="0"></button><button data-k="d" data-v="1"></button></div><button class="btn" data-k="d" data-v="2">Eşit</button><p class="ge" role="status"></p></div>`,['Bir gönüllü oynasın, bir soruyu bilerek yanlış yapsın. Oyunun verdiği geri bildirimi okuyun.'],
@@ -404,7 +404,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey|
 if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();step(1)}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();step(-1)}else if(k=='n'||k=='N')$('[data-k=note]',nav).click();else if(k=='f'||k=='F')$('[data-k=full]',nav).click()});
 addEventListener('resize',()=>{size();cur().upd?.()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-const start=d=>{S.sur='5029523f';if(d?.st&&SES[0].V[d.i]){if(d.sur==S.sur)S=d;else S.i=d.i}const e_=+(location.hash.match(/^#ekran-(\d+)$/)||[])[1];if(e_&&SES[0].V[e_-1])S.i=e_-1;size();show()};
+const start=d=>{S.sur='79dcb657';if(d?.st&&SES[0].V[d.i]){if(d.sur==S.sur)S=d;else S.i=d.i}const e_=+(location.hash.match(/^#ekran-(\d+)$/)||[])[1];if(e_&&SES[0].V[e_-1])S.i=e_-1;size();show()};
 hot?.ready?hot.ready(start):start(hot?.data);
 
 }</script></body></html>
